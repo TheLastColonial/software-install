@@ -1,25 +1,38 @@
-# software-install
+# Software Install
+
 WinGet Installations for my personal PC
 
-## Package Comparison
+## Installation
+
+- [Guide](https://github.com/microsoft/winget-cli/)
+
+## Packages
+
+> Winget IDs reflect packages in `winget-packages.config`.
 
 ### Available in Both Chocolatey and Winget
 
 | Software | Chocolatey ID | Winget ID |
 |---|---|---|
-| Azure CLI | `azure-cli` | `Microsoft.AzureCLI` |
 | .NET SDK 10 | `dotnet-10.0-sdk`, `dotnet-10.0-sdk-1xx`, `dotnet-10.0-sdk-2xx` | `Microsoft.DotNet.SDK.10` |
+| Azure CLI | `azure-cli` | `Microsoft.AzureCLI` |
+| Azure Functions Core Tools | `azure-functions-core-tools` | `Microsoft.Azure.FunctionsCoreTools` |
+| DocFX | `docfx` | `dotnet.docfx` |
 | Docker Desktop | `docker-desktop` | `Docker.DockerDesktop` |
+| fzf | `fzf` | `junegunn.fzf` |
 | NVM for Windows | `nvm`, `nvm.install` | `CoreyButler.NVMforWindows` |
 | Obsidian | `obsidian` | `Obsidian.Obsidian` |
 | Python 3.11 | `python311` | `Python.Python.3.11` |
 | Python 3.12 | `python312` | `Python.Python.3.12` |
+| Python 3.13 | `python313` | `Python.Python.3.13` |
 | Python 3.14 | `python314` | `Python.Python.3.14` |
+| ripgrep | `ripgrep` | `BurntSushi.ripgrep.MSVC` |
 | TeamSpeak | `teamspeak` | `TeamSpeakSystems.TeamSpeakClient` |
+| Terraform | `terraform` | `Hashicorp.Terraform` |
 | VC++ Redist 2015+ | `vcredist140`, `vcredist2015` | `Microsoft.VCRedist.2015+.x64`, `Microsoft.VCRedist.2015+.x86` |
-| Visual Studio 2019 Build Tools | `visualstudio2019buildtools`, `visualstudio2019-workload-vctools` | `Microsoft.VisualStudio.2019.BuildTools` |
-| Visual Studio Community | `visualstudio2026community` | `Microsoft.VisualStudio.2022.Community`, `Microsoft.VisualStudio.Community` |
+| Visual Studio Community | `visualstudio2026community` | `Microsoft.VisualStudio.2022.Community` |
 | VLC | `vlc`, `vlc.install` | `VideoLAN.VLC` |
+| WinDirStat | `WinDirStat` | `WinDirStat.WinDirStat` |
 | Windows Terminal | `microsoft-windows-terminal` | `Microsoft.WindowsTerminal` |
 
 ---
@@ -28,23 +41,15 @@ WinGet Installations for my personal PC
 
 | Software | Chocolatey ID |
 |---|---|
-| Azure Functions Core Tools | `azure-functions-core-tools` |
 | Claude Code CLI | `claude-code` |
-| DocFX | `docfx` |
 | Docker (engine) | `docker` |
 | Docker CLI | `docker-cli` |
 | .NET Framework | `dotnetfx` |
 | .NET SDK (current) | `dotnet-sdk` |
-| fzf | `fzf` |
 | OpenCode | `opencode` |
 | Python (generic) | `python`, `python3` |
-| Python 3.13 | `python313` |
-| ripgrep | `ripgrep` |
-| Terraform | `terraform` |
 | unzip | `unzip` |
-| Visual Studio 2017 Build Tools | `visualstudio2017buildtools`, `visualstudio2017-workload-vctools` |
 | Visual Studio Installer | `visualstudio-installer` |
-| WinDirStat | `WinDirStat` |
 | Windows KB Patches | `KB2919355`, `KB2919442`, `KB2999226`, `KB3033929`, `KB3035131` |
 
 ---
@@ -59,35 +64,24 @@ WinGet Installations for my personal PC
 | AWS SAM CLI | `Amazon.SAM-CLI` |
 | Amazon Corretto 21 JDK | `Amazon.Corretto.21.JDK` |
 | Amazon NoSQL Workbench | `Amazon.NoSQLWorkbench` |
-| Java Runtime Environment | `Oracle.JavaRuntimeEnvironment` |
+| GIMP | `GIMP.GIMP` |
+| Git | `Git.Git` |
 | LM Studio | `ElementLabs.LMStudio` |
+| Node.js LTS | `OpenJS.NodeJS.LTS` |
+| Oh My Posh | `JanDeDobbeleer.OhMyPosh` |
+| Postman | `Postman.Postman` |
 | PowerShell | `Microsoft.PowerShell` |
 | Python 3.10 | `Python.Python.3.10` |
 | Python Launcher | `Python.Launcher` |
+| Ruby | `RubyInstallerTeam.Ruby` |
 | Rust (rustup) | `Rustlang.Rustup` |
 | Visual Studio Code | `Microsoft.VisualStudioCode` |
 | Web Deploy | `Microsoft.WebDeploy` |
-
-#### .NET Runtimes & SDKs
-
-| Software | Winget ID |
-|---|---|
-| .NET 3.1 Desktop Runtime | `Microsoft.DotNet.DesktopRuntime.3_1` |
-| .NET 3.1 SDK | `Microsoft.DotNet.SDK.3_1` |
-| .NET 6 Desktop Runtime | `Microsoft.DotNet.DesktopRuntime.6` |
-| .NET 6 SDK | `Microsoft.DotNet.SDK.6` |
-| ASP.NET Core 3.1 | `Microsoft.DotNet.AspNetCore.3_1` |
-| ASP.NET Core 6 | `Microsoft.DotNet.AspNetCore.6` |
 
 #### VC++ Redistributables (Winget)
 
 | Software | Winget ID |
 |---|---|
-| VC++ 2005 x86 | `Microsoft.VCRedist.2005.x86` |
-| VC++ 2008 x64/x86 | `Microsoft.VCRedist.2008.x64`, `Microsoft.VCRedist.2008.x86` |
-| VC++ 2010 x64/x86 | `Microsoft.VCRedist.2010.x64`, `Microsoft.VCRedist.2010.x86` |
-| VC++ 2012 x64/x86 | `Microsoft.VCRedist.2012.x64`, `Microsoft.VCRedist.2012.x86` |
-| VC++ 2013 x64/x86 | `Microsoft.VCRedist.2013.x64`, `Microsoft.VCRedist.2013.x86` |
 | VCLibs Desktop 14 | `Microsoft.VCLibs.Desktop.14` |
 
 #### Gaming Platforms
@@ -111,6 +105,7 @@ WinGet Installations for my personal PC
 | CLR Types for SQL Server 2019 | `Microsoft.CLRTypesSQLServer.2019` |
 | CodeMeter Runtime (Wibu) | `Wibu-Systems.CodeMeterRuntimeKit` |
 | Core Temp | `ALCPU.CoreTemp` |
+| Discord | `Discord.Discord` |
 | Google Chrome | `Google.Chrome.EXE` |
 | Google Drive | `Google.GoogleDrive` |
 | Microsoft Edge | `Microsoft.Edge` |
@@ -119,7 +114,6 @@ WinGet Installations for my personal PC
 | NVIDIA PhysX | `Nvidia.PhysX` |
 | ODBC Driver 17 for SQL Server | `Microsoft.msodbcsql.17` |
 | Spotify | `Spotify.Spotify` |
-| Windows PC Health Check | `Microsoft.WindowsPCHealthCheck` |
 | Windows Subsystem for Linux | `Microsoft.WSL` |
 | Zip (GnuWin32) | `GnuWin32.Zip` |
 
@@ -135,7 +129,7 @@ WinGet Installations for my personal PC
 
 ## Manual Install Only
 
-The following software from `winget-failed-export.md` is not available through either Chocolatey or Winget and requires manual installation. Note: software known to be available in Chocolatey (e.g. Git, GIMP, Discord, Postman, Node.js, Ruby) is excluded from this list.
+The following software from `winget-failed-export.md` is not available through either Chocolatey or Winget and requires manual installation.
 
 ### Games
 
