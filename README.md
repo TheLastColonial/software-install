@@ -1,15 +1,40 @@
 # Software Install
 
-WinGet Installations for my personal PC
+Winget and Chocolatey package lists for my personal Windows PC, plus a one-shot bootstrap and a weekly auto-update.
 
-## Installation
+## Fresh machine (one command)
 
-- [Guide](https://github.com/microsoft/winget-cli/)
+Run in PowerShell (it relaunches itself elevated):
+
+```powershell
+irm https://raw.githubusercontent.com/TheLastColonial/software-install/main/bootstrap.ps1 | iex
+```
+
+This installs Git, clones the repo to `%USERPROFILE%\source\repos\software-install`, installs everything in `winget-packages.config` and `choco-packages.config`, and registers the weekly update task.
+
+## Repo layout
+
+| Path | Purpose |
+|---|---|
+| `bootstrap.ps1` | Fresh-machine entry point (git, clone, install, schedule) |
+| `install.ps1` | Installs winget and Chocolatey packages; re-runnable |
+| `winget-packages.config` | Winget packages (`winget import` format) |
+| `choco-packages.config` | Chocolatey-only packages (things winget does not cover) |
+| `scripts/Update-Software.ps1` | Weekly job: `git pull`, `winget upgrade --all`, `choco upgrade all` |
+| `scripts/Register-UpdateTask.ps1` | Registers the scheduled task from the XML template |
+| `tasks/Weekly-Software-Update.xml` | Scheduled task definition |
+
+## Weekly auto-update
+
+Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing user (winget needs a user session, not SYSTEM). If the PC was off at 10:00 it runs at next opportunity. Two-hour time limit. Logs go to `C:\ProgramData\software-install\logs` (kept 90 days).
+
+- Register or re-register: run `scripts\Register-UpdateTask.ps1` from an elevated PowerShell.
+- Run now: `schtasks /run /tn "Weekly Software Update"`
+- Disable: `Disable-ScheduledTask -TaskName "Weekly Software Update"`
 
 ## Packages
 
-> Winget IDs reflect packages in `winget-packages.config`.
-
+> Winget IDs reflect packages in `winget-packages.config`. Packages are managed by one tool each; the Chocolatey column below is for reference only unless listed in `choco-packages.config`.
 ### Available in Both Chocolatey and Winget
 
 | Software | Chocolatey ID | Winget ID |
@@ -17,7 +42,6 @@ WinGet Installations for my personal PC
 | .NET SDK 10 | `dotnet-10.0-sdk`, `dotnet-10.0-sdk-1xx`, `dotnet-10.0-sdk-2xx` | `Microsoft.DotNet.SDK.10` |
 | Azure CLI | `azure-cli` | `Microsoft.AzureCLI` |
 | Azure Functions Core Tools | `azure-functions-core-tools` | `Microsoft.Azure.FunctionsCoreTools` |
-| DocFX | `docfx` | `dotnet.docfx` |
 | Docker Desktop | `docker-desktop` | `Docker.DockerDesktop` |
 | fzf | `fzf` | `junegunn.fzf` |
 | NVM for Windows | `nvm`, `nvm.install` | `CoreyButler.NVMforWindows` |
@@ -30,7 +54,7 @@ WinGet Installations for my personal PC
 | TeamSpeak | `teamspeak` | `TeamSpeakSystems.TeamSpeakClient` |
 | Terraform | `terraform` | `Hashicorp.Terraform` |
 | VC++ Redist 2015+ | `vcredist140`, `vcredist2015` | `Microsoft.VCRedist.2015+.x64`, `Microsoft.VCRedist.2015+.x86` |
-| Visual Studio Community | `visualstudio2026community` | `Microsoft.VisualStudio.2022.Community` |
+| Visual Studio Community 2026 | `visualstudio2026community` | `Microsoft.VisualStudio.Community` |
 | VLC | `vlc`, `vlc.install` | `VideoLAN.VLC` |
 | WinDirStat | `WinDirStat` | `WinDirStat.WinDirStat` |
 | Windows Terminal | `microsoft-windows-terminal` | `Microsoft.WindowsTerminal` |
@@ -61,19 +85,19 @@ WinGet Installations for my personal PC
 | Software | Winget ID |
 |---|---|
 | AWS CLI | `Amazon.AWSCLI` |
-| AWS SAM CLI | `Amazon.SAM-CLI` |
-| Amazon Corretto 21 JDK | `Amazon.Corretto.21.JDK` |
-| Amazon NoSQL Workbench | `Amazon.NoSQLWorkbench` |
-| GIMP | `GIMP.GIMP` |
 | Git | `Git.Git` |
 | LM Studio | `ElementLabs.LMStudio` |
 | Node.js LTS | `OpenJS.NodeJS.LTS` |
 | Oh My Posh | `JanDeDobbeleer.OhMyPosh` |
+| Bun | `Oven-sh.Bun` |
+| Claude (desktop) | `Anthropic.Claude` |
+| Claude Code | `Anthropic.ClaudeCode` |
+| jq | `jqlang.jq` |
+| Ollama | `Ollama.Ollama` |
+| OpenTofu | `OpenTofu.Tofu` |
 | Postman | `Postman.Postman` |
 | PowerShell | `Microsoft.PowerShell` |
-| Python 3.10 | `Python.Python.3.10` |
 | Python Launcher | `Python.Launcher` |
-| Ruby | `RubyInstallerTeam.Ruby` |
 | Rust (rustup) | `Rustlang.Rustup` |
 | Visual Studio Code | `Microsoft.VisualStudioCode` |
 | Web Deploy | `Microsoft.WebDeploy` |
@@ -88,10 +112,8 @@ WinGet Installations for my personal PC
 
 | Software | Winget ID |
 |---|---|
-| EA Desktop | `ElectronicArts.EADesktop` |
 | Meta Oculus | `Meta.Oculus` |
 | Paradox Launcher | `ParadoxInteractive.ParadoxLauncher` |
-| ProtonVPN | `Proton.ProtonVPN` |
 | Rockstar Games Launcher | `RockstarGames.Launcher` |
 | Steam | `Valve.Steam` |
 | Ubisoft Connect | `Ubisoft.Connect` |
@@ -103,13 +125,11 @@ WinGet Installations for my personal PC
 |---|---|
 | 7-Zip | `7zip.7zip` |
 | CLR Types for SQL Server 2019 | `Microsoft.CLRTypesSQLServer.2019` |
-| CodeMeter Runtime (Wibu) | `Wibu-Systems.CodeMeterRuntimeKit` |
 | Core Temp | `ALCPU.CoreTemp` |
-| Discord | `Discord.Discord` |
 | Google Chrome | `Google.Chrome.EXE` |
 | Google Drive | `Google.GoogleDrive` |
 | Microsoft Edge | `Microsoft.Edge` |
-| Microsoft OneDrive | `Microsoft.OneDrive` |
+| Microsoft Outlook | `Microsoft.Outlook` |
 | Microsoft Teams | `Microsoft.Teams` |
 | NVIDIA PhysX | `Nvidia.PhysX` |
 | ODBC Driver 17 for SQL Server | `Microsoft.msodbcsql.17` |
@@ -311,3 +331,4 @@ These are Windows system components or Microsoft Store apps pre-installed or man
 - Xbox Game Bar Plugin
 - Xbox Identity Provider
 - Xbox TCUI
+
