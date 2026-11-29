@@ -1,28 +1,22 @@
 # Forgotten Packages
 
-Packages referenced in `README.md` that are not present in `winget-all-packages.config`.
+Software seen on this PC or in older lists that is deliberately not in `winget-packages.config` or `choco-packages.config`.
 
-## Explicit Winget ID in README — Not in Config
+## Skipped installed software
 
-| Software | Winget ID | README Section |
+| Software | Winget ID | Reason |
 |---|---|---|
-| Visual Studio Community (legacy) | `Microsoft.VisualStudio.Community` | Both (Chocolatey & Winget) |
+| Java 8 | `Oracle.JavaRuntimeEnvironment` | Legacy runtime |
+| Visual Studio Build Tools 2017 | `Microsoft.VisualStudio.2017.BuildTools` | Managed via Chocolatey (`visualstudio2017buildtools`) |
+| NVIDIA Nsight Compute | `Nvidia.Nsight.Compute` | GPU tooling, install on demand |
+| Windows PC Health Check | `Microsoft.WindowsPCHealthCheck` | Windows component |
+| OpenAL | `CreativeTechnology.OpenAL` | Dependency of games |
+| VC++ 2005-2013 redistributables, UI.Xaml 2.5/2.6, WindowsAppRuntime, .NET Native | various | Pulled in as dependencies |
 
-## Chocolatey-Only — No Winget Equivalent Added
+## Removed from the lists (not installed on this PC, November 2026)
 
-These appear in the README as Chocolatey-only. A winget package may exist but the ID was not confirmed, so they were not added to the config.
+Discord, GIMP, Ruby, ProtonVPN, Python 3.10, Amazon Corretto 21, AWS SAM CLI, NoSQL Workbench, OneDrive, DocFX, CodeMeter Runtime, EA Desktop, Visual Studio 2022 Community.
 
-| Software | Chocolatey ID | Notes |
-|---|---|---|
-| Claude Code CLI | `claude-code` | Winget ID unconfirmed |
-| Docker CLI | `docker-cli` | Covered by Docker Desktop in config |
-| Docker Engine | `docker` | Covered by Docker Desktop in config |
-| .NET Framework | `dotnetfx` | Possible: `Microsoft.DotNet.Framework.4.8` |
-| .NET SDK (current) | `dotnet-sdk` | Covered by version-specific SDK entries in config |
-| OpenCode | `opencode` | Winget ID unconfirmed |
-| Python (generic) | `python`, `python3` | Covered by version-specific Python entries in config |
-| unzip | `unzip` | Possible: `GnuWin32.UnZip` |
-| Visual Studio 2017 workload (vctools) | `visualstudio2017-workload-vctools` | VS workload component, not a standalone package |
-| Visual Studio 2019 workload (vctools) | `visualstudio2019-workload-vctools` | VS workload component, not a standalone package |
-| Visual Studio Installer | `visualstudio-installer` | Bundled with Visual Studio install |
-| Windows KB Patches | `KB2919355`, `KB2919442`, `KB2999226`, `KB3033929`, `KB3035131` | Not available via winget |
+## Chocolatey packages not managed
+
+Claude Code CLI, Docker engine/CLI, OpenCode, unzip, KB patches (`KB2919355` etc.), `python`/`python3`, `dotnet-sdk`, and Visual Studio 2019 build tools are no longer installed here or are covered by winget equivalents.

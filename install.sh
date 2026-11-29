@@ -1,1 +1,0 @@
-winget import -i winget-packages.config --ignore-unavailable
