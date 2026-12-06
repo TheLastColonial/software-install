@@ -40,6 +40,7 @@ Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing 
 
 | Software | Winget ID |
 |---|---|
+| .NET Desktop Runtime 6 | `Microsoft.DotNet.DesktopRuntime.6` (required by Baldur's Gate 3) |
 | .NET SDK 10 | `Microsoft.DotNet.SDK.10` |
 | Azure CLI | `Microsoft.AzureCLI` |
 | Azure Functions Core Tools | `Microsoft.Azure.FunctionsCoreTools` |
@@ -71,6 +72,7 @@ Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing 
 |---|---|
 | AWS CLI | `Amazon.AWSCLI` |
 | Git | `Git.Git` |
+| GitHub CLI | `GitHub.cli` |
 | LM Studio | `ElementLabs.LMStudio` |
 | Node.js LTS | `OpenJS.NodeJS.LTS` |
 | Oh My Posh | `JanDeDobbeleer.OhMyPosh` |
@@ -85,6 +87,7 @@ Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing 
 | Ruby 3.3 | `RubyInstallerTeam.Ruby.3.3` |
 | Rust (rustup) | `Rustlang.Rustup` |
 | Visual Studio Code | `Microsoft.VisualStudioCode` |
+| uv | `astral-sh.uv` |
 | Web Deploy | `Microsoft.WebDeploy` |
 
 #### VC++ Redistributables (Winget)
@@ -147,7 +150,7 @@ Most require installation via Steam, GOG, Epic Games, or a publisher's own launc
 | 112 Operator | Steam |
 | Air Defender | Steam |
 | Armored Brigade II | Matrix/Slitherine |
-| Baldur's Gate 3 | Steam |
+| Baldur's Gate 3 | Steam (requires .NET Desktop Runtime 6, installed via winget above) |
 | Banished | Steam / GOG |
 | Battlefield V | EA App / Origin |
 | Beat Cop | Steam |
@@ -212,7 +215,6 @@ Most require installation via Steam, GOG, Epic Games, or a publisher's own launc
 
 | Software | Source |
 |---|---|
-| Steel Beasts Maps | esimgames.com |
 
 ### NVIDIA Drivers & Tools
 
