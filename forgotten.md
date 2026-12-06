@@ -1,22 +1,15 @@
 # Forgotten Packages
 
-Software seen on this PC or in older lists that is deliberately not in `winget-packages.config` or `choco-packages.config`.
+Software seen on this PC or in older lists that is deliberately not in `winget-packages.config`.
 
 ## Skipped installed software
 
 | Software | Winget ID | Reason |
 |---|---|---|
-| Java 8 | `Oracle.JavaRuntimeEnvironment` | Legacy runtime |
-| Visual Studio Build Tools 2017 | `Microsoft.VisualStudio.2017.BuildTools` | Managed via Chocolatey (`visualstudio2017buildtools`) |
-| NVIDIA Nsight Compute | `Nvidia.Nsight.Compute` | GPU tooling, install on demand |
-| Windows PC Health Check | `Microsoft.WindowsPCHealthCheck` | Windows component |
 | OpenAL | `CreativeTechnology.OpenAL` | Dependency of games |
-| VC++ 2005-2013 redistributables, UI.Xaml 2.5/2.6, WindowsAppRuntime, .NET Native | various | Pulled in as dependencies |
+| VC++ 2005-2013 redistributables, UI.Xaml 2.5/2.6, WindowsAppRuntime, .NET Native | various | Pulled in as dependencies. VC++ 2005-2013 kept for Combat Mission |
+| CertsUpdater (Saber Interactive) | none | Desktop helper installed by a game, not managed by any package manager. Leave it alone unless the game is removed |
 
-## Removed from the lists (not installed on this PC, November 2026)
+## Retired
 
-Discord, GIMP, Ruby, ProtonVPN, Python 3.10, Amazon Corretto 21, AWS SAM CLI, NoSQL Workbench, OneDrive, DocFX, CodeMeter Runtime, EA Desktop, Visual Studio 2022 Community.
-
-## Chocolatey packages not managed
-
-Claude Code CLI, Docker engine/CLI, OpenCode, unzip, KB patches (`KB2919355` etc.), `python`/`python3`, `dotnet-sdk`, and Visual Studio 2019 build tools are no longer installed here or are covered by winget equivalents.
+Chocolatey is no longer used and has been removed from this PC. Its packages (`dotnetfx`, Visual Studio 2017 Build Tools and its VC tools workload, the `git`/`fzf`/`vcredist140` duplicates, and the Windows KB patches) were removed. The KB patches were only Chocolatey records; none of them were installed in Windows.

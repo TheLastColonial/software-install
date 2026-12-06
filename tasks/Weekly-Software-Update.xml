@@ -4,7 +4,7 @@
 -->
 <Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
-    <Description>Weekly winget and Chocolatey upgrade (Mondays 10:00, elevated). Source: software-install repo.</Description>
+    <Description>Weekly winget upgrade (Mondays 10:00, elevated). Source: software-install repo.</Description>
   </RegistrationInfo>
   <Triggers>
     <CalendarTrigger>
