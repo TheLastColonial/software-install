@@ -1,6 +1,6 @@
 # Software Install
 
-Winget and Chocolatey package lists for my personal Windows PC, plus a one-shot bootstrap and a weekly auto-update.
+Winget package list for my personal Windows PC, plus a one-shot bootstrap and a weekly auto-update.
 
 ## Fresh machine (one command)
 
@@ -10,17 +10,17 @@ Run in PowerShell (it relaunches itself elevated):
 irm https://raw.githubusercontent.com/TheLastColonial/software-install/main/bootstrap.ps1 | iex
 ```
 
-This installs Git, clones the repo to `%USERPROFILE%\source\repos\software-install`, installs everything in `winget-packages.config` and `choco-packages.config`, and registers the weekly update task.
+This installs Git, clones the repo to `%USERPROFILE%\source\repos\software-install`, installs everything in `winget-packages.config`, and registers the weekly update task.
 
 ## Repo layout
 
 | Path | Purpose |
 |---|---|
-| `bootstrap.ps1` | Fresh-machine entry point (git, clone, install, schedule) |
-| `install.ps1` | Installs winget and Chocolatey packages; re-runnable |
+| `bootstrap.ps1` | Fresh-machine entry point (git, clone, install, privacy settings, schedule) |
+| `install.ps1` | Installs winget packages; re-runnable |
 | `winget-packages.config` | Winget packages (`winget import` format) |
-| `choco-packages.config` | Chocolatey-only packages (things winget does not cover) |
-| `scripts/Update-Software.ps1` | Weekly job: `git pull`, `winget upgrade --all`, `choco upgrade all` |
+| `scripts/Update-Software.ps1` | Weekly job: `git pull`, `winget upgrade --all` |
+| `scripts/Set-PrivacySettings.ps1` | Applies privacy settings for Windows, Start, Copilot, Recall, Widgets and Edge. Idempotent; creates a restore point first |
 | `scripts/Register-UpdateTask.ps1` | Registers the scheduled task from the XML template |
 | `tasks/Weekly-Software-Update.xml` | Scheduled task definition |
 
@@ -34,47 +34,32 @@ Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing 
 
 ## Packages
 
-> Winget IDs reflect packages in `winget-packages.config`. Packages are managed by one tool each; the Chocolatey column below is for reference only unless listed in `choco-packages.config`.
-### Available in Both Chocolatey and Winget
+> Every package is installed with winget from `winget-packages.config`. Chocolatey has been retired.
 
-| Software | Chocolatey ID | Winget ID |
-|---|---|---|
-| .NET SDK 10 | `dotnet-10.0-sdk`, `dotnet-10.0-sdk-1xx`, `dotnet-10.0-sdk-2xx` | `Microsoft.DotNet.SDK.10` |
-| Azure CLI | `azure-cli` | `Microsoft.AzureCLI` |
-| Azure Functions Core Tools | `azure-functions-core-tools` | `Microsoft.Azure.FunctionsCoreTools` |
-| Docker Desktop | `docker-desktop` | `Docker.DockerDesktop` |
-| fzf | `fzf` | `junegunn.fzf` |
-| NVM for Windows | `nvm`, `nvm.install` | `CoreyButler.NVMforWindows` |
-| Obsidian | `obsidian` | `Obsidian.Obsidian` |
-| Python 3.11 | `python311` | `Python.Python.3.11` |
-| Python 3.12 | `python312` | `Python.Python.3.12` |
-| Python 3.13 | `python313` | `Python.Python.3.13` |
-| Python 3.14 | `python314` | `Python.Python.3.14` |
-| ripgrep | `ripgrep` | `BurntSushi.ripgrep.MSVC` |
-| TeamSpeak | `teamspeak` | `TeamSpeakSystems.TeamSpeakClient` |
-| Terraform | `terraform` | `Hashicorp.Terraform` |
-| VC++ Redist 2015+ | `vcredist140`, `vcredist2015` | `Microsoft.VCRedist.2015+.x64`, `Microsoft.VCRedist.2015+.x86` |
-| Visual Studio Community 2026 | `visualstudio2026community` | `Microsoft.VisualStudio.Community` |
-| VLC | `vlc`, `vlc.install` | `VideoLAN.VLC` |
-| WinDirStat | `WinDirStat` | `WinDirStat.WinDirStat` |
-| Windows Terminal | `microsoft-windows-terminal` | `Microsoft.WindowsTerminal` |
+### Development, Cloud & Utilities
 
----
-
-### Chocolatey Only
-
-| Software | Chocolatey ID |
+| Software | Winget ID |
 |---|---|
-| Claude Code CLI | `claude-code` |
-| Docker (engine) | `docker` |
-| Docker CLI | `docker-cli` |
-| .NET Framework | `dotnetfx` |
-| .NET SDK (current) | `dotnet-sdk` |
-| OpenCode | `opencode` |
-| Python (generic) | `python`, `python3` |
-| unzip | `unzip` |
-| Visual Studio Installer | `visualstudio-installer` |
-| Windows KB Patches | `KB2919355`, `KB2919442`, `KB2999226`, `KB3033929`, `KB3035131` |
+| .NET SDK 10 | `Microsoft.DotNet.SDK.10` |
+| Azure CLI | `Microsoft.AzureCLI` |
+| Azure Functions Core Tools | `Microsoft.Azure.FunctionsCoreTools` |
+| Docker Desktop | `Docker.DockerDesktop` |
+| fzf | `junegunn.fzf` |
+| NVIDIA Nsight Compute | `Nvidia.Nsight.Compute` |
+| NVM for Windows | `CoreyButler.NVMforWindows` |
+| Obsidian | `Obsidian.Obsidian` |
+| Python 3.11 | `Python.Python.3.11` |
+| Python 3.12 | `Python.Python.3.12` |
+| Python 3.13 | `Python.Python.3.13` |
+| Python 3.14 | `Python.Python.3.14` |
+| ripgrep | `BurntSushi.ripgrep.MSVC` |
+| TeamSpeak | `TeamSpeakSystems.TeamSpeakClient` |
+| Terraform | `Hashicorp.Terraform` |
+| VC++ Redist 2015+ | `Microsoft.VCRedist.2015+.x64`, `Microsoft.VCRedist.2015+.x86` |
+| Visual Studio Community 2026 | `Microsoft.VisualStudio.Community` |
+| VLC | `VideoLAN.VLC` |
+| WinDirStat | `WinDirStat.WinDirStat` |
+| Windows Terminal | `Microsoft.WindowsTerminal` |
 
 ---
 
@@ -93,11 +78,11 @@ Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing 
 | Claude (desktop) | `Anthropic.Claude` |
 | Claude Code | `Anthropic.ClaudeCode` |
 | jq | `jqlang.jq` |
-| Ollama | `Ollama.Ollama` |
 | OpenTofu | `OpenTofu.Tofu` |
 | Postman | `Postman.Postman` |
 | PowerShell | `Microsoft.PowerShell` |
 | Python Launcher | `Python.Launcher` |
+| Ruby 3.3 | `RubyInstallerTeam.Ruby.3.3` |
 | Rust (rustup) | `Rustlang.Rustup` |
 | Visual Studio Code | `Microsoft.VisualStudioCode` |
 | Web Deploy | `Microsoft.WebDeploy` |
@@ -126,11 +111,12 @@ Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing 
 | 7-Zip | `7zip.7zip` |
 | CLR Types for SQL Server 2019 | `Microsoft.CLRTypesSQLServer.2019` |
 | Core Temp | `ALCPU.CoreTemp` |
+| Discord | `Discord.Discord` |
+| GIMP 3 | `GIMP.GIMP.3` |
 | Google Chrome | `Google.Chrome.EXE` |
 | Google Drive | `Google.GoogleDrive` |
 | Microsoft Edge | `Microsoft.Edge` |
 | Microsoft Outlook | `Microsoft.Outlook` |
-| Microsoft Teams | `Microsoft.Teams` |
 | NVIDIA PhysX | `Nvidia.PhysX` |
 | ODBC Driver 17 for SQL Server | `Microsoft.msodbcsql.17` |
 | Spotify | `Spotify.Spotify` |
@@ -144,12 +130,13 @@ Task **Weekly Software Update**: Mondays 10:00, runs elevated as the installing 
 | App Installer | `Microsoft.AppInstaller` |
 | UI XAML 2.7 | `Microsoft.UI.Xaml.2.7` |
 | UI XAML 2.8 | `Microsoft.UI.Xaml.2.8` |
+| Windows PC Health Check | `Microsoft.WindowsPCHealthCheck` |
 
 ---
 
 ## Manual Install Only
 
-The following software from `winget-failed-export.md` is not available through either Chocolatey or Winget and requires manual installation.
+The following software is not available through Winget and requires manual installation.
 
 ### Games
 
@@ -225,8 +212,6 @@ Most require installation via Steam, GOG, Epic Games, or a publisher's own launc
 
 | Software | Source |
 |---|---|
-| Steel Beasts Pro PE | esimgames.com |
-| Steel Beasts Map Transfer Tools | esimgames.com |
 | Steel Beasts Maps | esimgames.com |
 
 ### NVIDIA Drivers & Tools
@@ -234,14 +219,9 @@ Most require installation via Steam, GOG, Epic Games, or a publisher's own launc
 | Software | Source |
 |---|---|
 | NVIDIA Control Panel | NVIDIA driver installer |
-| NVIDIA CUDA 11.3 (Development, Documentation, Runtime, Samples, Visual Studio Integration) | NVIDIA CUDA Toolkit |
 | NVIDIA FrameView SDK | NVIDIA |
 | NVIDIA GeForce Experience | NVIDIA |
 | NVIDIA Graphics Driver 591.86 | NVIDIA |
-| NVIDIA Nsight Compute 2021.1.0 | NVIDIA |
-| NVIDIA Nsight Systems 2021.1.3 | NVIDIA |
-| NVIDIA Nsight Visual Studio Edition 2021.1.0 | NVIDIA |
-| NVIDIA Tools Extension SDK (NVTX) | NVIDIA |
 
 ### Platform Runtimes & SDK Components
 
@@ -249,7 +229,6 @@ These are typically installed as dependencies by other software and cannot be in
 
 | Software | Source |
 |---|---|
-| Epic Online Services | Epic Games |
 | IIS 10.0 Express | Microsoft (Web Platform Installer) |
 | LG Monitor App Installer | LG |
 | Microsoft .NET SDK 9.0/10.0 from Visual Studio | Visual Studio Installer |
@@ -272,14 +251,11 @@ These are Windows system components or Microsoft Store apps pre-installed or man
 
 - AV1 Video Extension
 - AVC Encoder Video Extension
-- CertsUpdater
 - Copilot
 - Cross Device Experience Host
 - English (United Kingdom) Local Experience Pack
 - Films & TV
-- Game Bar
 - Game Speech Window
-- Get Help
 - HEIF Image Extension
 - Intel Graphics Command Center
 - Microsoft .Net Native Framework/Runtime packages
@@ -291,7 +267,6 @@ These are Windows system components or Microsoft Store apps pre-installed or man
 - Microsoft People
 - Microsoft Photos
 - Microsoft Sticky Notes
-- Microsoft Teams Meeting Add-in
 - Microsoft To Do
 - Microsoft Update Health Tools
 - Mixed Reality Portal
@@ -303,7 +278,6 @@ These are Windows system components or Microsoft Store apps pre-installed or man
 - Phone Link
 - Power Automate
 - Print 3D
-- Quick Assist
 - Raw Image Extension
 - Snipping Tool
 - Solitaire & Casual Games
@@ -326,9 +300,5 @@ These are Windows system components or Microsoft Store apps pre-installed or man
 - Windows Web Experience Pack
 - WindowsAppRuntime (1.2–1.8)
 - WinAppRuntime
-- Xbox
-- Xbox Console Companion
-- Xbox Game Bar Plugin
 - Xbox Identity Provider
-- Xbox TCUI
 

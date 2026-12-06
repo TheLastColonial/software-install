@@ -41,6 +41,7 @@ if (Test-Path (Join-Path $repoPath '.git')) {
 }
 
 & (Join-Path $repoPath 'install.ps1')
+& (Join-Path $repoPath 'scripts\Set-PrivacySettings.ps1')
 & (Join-Path $repoPath 'scripts\Register-UpdateTask.ps1')
 
-Write-Host "`nDone. Software installed and 'Weekly Software Update' scheduled (Mondays 10:00)." -ForegroundColor Green
+Write-Host "`nDone. Software installed, privacy settings applied and 'Weekly Software Update' scheduled (Mondays 10:00)." -ForegroundColor Green

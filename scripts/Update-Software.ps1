@@ -1,7 +1,7 @@
 #Requires -RunAsAdministrator
 <#
 .SYNOPSIS
-    Weekly update: pull this repo, then upgrade everything via winget and Chocolatey.
+    Weekly update: pull this repo, then upgrade everything via winget.
     Logs to C:\ProgramData\software-install\logs. Failures are logged, never fatal.
 #>
 
@@ -33,13 +33,6 @@ try {
         Write-Warning 'winget not found; skipping.'
     }
 
-    Write-Host "`n== choco upgrade all =="
-    if (Get-Command choco -ErrorAction SilentlyContinue) {
-        choco upgrade all -y --no-progress
-        if ($LASTEXITCODE -notin 0, 1641, 3010) { Write-Warning "choco exited with $LASTEXITCODE." }
-    } else {
-        Write-Warning 'choco not found; skipping.'
-    }
 }
 finally {
     Stop-Transcript | Out-Null
